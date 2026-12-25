@@ -14,10 +14,10 @@ export interface TimelineEntry {
 
 export const SITE_CONFIG = {
   brand: 'LuoYang Studio',
-  title: '罗洋 (LuoYang) · 全栈工程与个人作品志',
+  title: 'LuoYang · 全栈工程与个人作品志',
   description:
     '从 2020 年毕业设计到 2026 年跨端云笔记与 AI 编码智能体：记录真实系统的架构演进、工程重构与产品落地。',
-  author: '罗洋 (LuoYang)',
+  author: 'LuoYang',
   siteUrl: 'https://blog.yanggenbwebsite.site',
   githubUrl: 'https://github.com/qwe6802557',
   repoUrl: 'https://github.com/qwe6802557/Personal-Blog',
