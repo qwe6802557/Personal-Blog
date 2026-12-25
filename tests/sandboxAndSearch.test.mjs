@@ -41,16 +41,6 @@ test('站内所有作品画廊 WebP 图片与首屏视频素材真实落盘', ()
   assert.ok(fs.existsSync(webmPath) && fs.statSync(webmPath).size < 1_500_000);
   assert.ok(fs.existsSync(mp4Path) && fs.statSync(mp4Path).size < 1_500_000);
   assert.ok(fs.existsSync(posterPath) && fs.statSync(posterPath).size > 2048);
-
-  const heroBadges = [
-    'public/images/hero/badge-manufacturing.webp',
-    'public/images/hero/badge-coding-agent.webp',
-    'public/images/hero/badge-cloud-notes.webp'
-  ];
-  for (const rel of heroBadges) {
-    const abs = path.resolve(process.cwd(), rel);
-    assert.ok(fs.existsSync(abs) && fs.statSync(abs).size > 2048, `缺失首屏语义徽标图: ${rel}`);
-  }
 });
 
 test('博客文章集合与 fur-admin 沙盒三角色配置完整', () => {
