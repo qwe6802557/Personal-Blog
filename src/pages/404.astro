@@ -1,0 +1,17 @@
+---
+import BaseLayout from '@/layouts/BaseLayout/index.astro';
+---
+
+<BaseLayout title="页面未找到">
+  <section class="studio-shell py-24 text-center">
+    <div class="font-mono-tabular text-sm" style="color: var(--accent-primary);">404 · NOT FOUND</div>
+    <h1 class="mt-3 text-3xl font-bold">该页面已迁移或不存在</h1>
+    <p class="mt-3 text-sm" style="color: var(--text-muted);">
+      你可以返回首页浏览三大代表作，或按下 Ctrl+K 快速检索站内内容。
+    </p>
+    <div class="mt-7 flex justify-center gap-3">
+      <a href="/" class="btn-primary">返回首页</a>
+      <a href="/work" class="btn-ghost">查看代表作</a>
+    </div>
+  </section>
+</BaseLayout>

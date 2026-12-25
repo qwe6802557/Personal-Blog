@@ -1,0 +1,115 @@
+---
+import { ClientRouter } from 'astro:transitions';
+import { getCollection } from 'astro:content';
+import SiteHeader from '@/components/SiteHeader/index.astro';
+import SiteFooter from '@/components/SiteFooter/index.astro';
+import CommandPalette from '@/components/CommandPalette';
+import { SITE_CONFIG } from '@/data/siteConfig';
+import type { PaletteEntry } from '@/components/CommandPalette/useCommandPalette';
+import '@/styles/global.css';
+import './styles.css';
+
+interface Props {
+  title?: string;
+  description?: string;
+  hideChrome?: boolean;
+}
+
+const {
+  title = SITE_CONFIG.title,
+  description = SITE_CONFIG.description,
+  hideChrome = false
+} = Astro.props;
+
+const fullTitle = title === SITE_CONFIG.title ? title : `${title} · ${SITE_CONFIG.brand}`;
+const canonicalUrl = new URL(Astro.url.pathname, SITE_CONFIG.siteUrl).toString();
+
+const [projects, posts] = await Promise.all([
+  getCollection('projects'),
+  getCollection('blog')
+]);
+
+const paletteEntries: PaletteEntry[] = [
+  ...projects
+    .sort((a, b) => a.data.order - b.data.order)
+    .map((item) => ({
+      id: `project-${item.id}`,
+      group: '代表作品' as const,
+      title: `${item.data.indexLabel} · ${item.data.title}`,
+      subtitle: item.data.subtitle,
+      href: `/work/${item.id}`,
+      keywords: [item.data.year, ...item.data.stack]
+    })),
+  ...SITE_CONFIG.liveProducts.map((product, index) => ({
+    id: `live-${index}`,
+    group: '在线体验' as const,
+    title: product.name,
+    subtitle: product.note,
+    href: product.url,
+    external: product.url.startsWith('http'),
+    keywords: ['demo', 'live', '体验']
+  })),
+  ...posts
+    .sort((a, b) => b.data.pubDate.valueOf() - a.data.pubDate.valueOf())
+    .map((post) => ({
+      id: `post-${post.id}`,
+      group: '工程文章' as const,
+      title: post.data.title,
+      subtitle: `${post.data.category} · ${post.data.readingMinutes} 分钟阅读`,
+      href: `/blog/${post.id}`,
+      keywords: [post.data.category, ...post.data.tags]
+    }))
+];
+---
+
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonicalUrl} />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonicalUrl} />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@400;500;600&family=Noto+Sans+SC:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+    <ClientRouter />
+    <script is:inline>
+      (() => {
+        const applyTheme = (doc) => {
+          const saved = localStorage.getItem('studio-theme');
+          const prefersDark = window.matchMedia('(prefers-color-scheme: dark)').matches;
+          const theme = saved === 'dark' || saved === 'light' ? saved : prefersDark ? 'dark' : 'light';
+          doc.documentElement.dataset.theme = theme;
+        };
+        applyTheme(document);
+        document.addEventListener('astro:before-swap', (event) => {
+          applyTheme(event.newDocument);
+        });
+      })();
+    </script>
+  </head>
+  <body>
+    <a class="skip-link" href="#main-content">跳转至正文</a>
+    <div class="layout-frame">
+      {!hideChrome && <SiteHeader currentPath={Astro.url.pathname} />}
+      <main id="main-content" class:list={['layout-main', hideChrome && 'pt-0']}>
+        <slot />
+      </main>
+      {!hideChrome && <SiteFooter />}
+    </div>
+    <CommandPalette client:idle entries={paletteEntries} />
+    <script>
+      import { mountBaseLayoutLifecycle } from './script';
+      mountBaseLayoutLifecycle();
+    </script>
+  </body>
+</html>

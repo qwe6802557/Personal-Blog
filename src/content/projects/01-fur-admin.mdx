@@ -1,0 +1,69 @@
+---
+order: 1
+indexLabel: '01 / 2020'
+year: '2020'
+eraTag: '2020 毕业设计 · 全栈起点'
+heritage: true
+title: 'fur-admin 板式家具生产管理系统'
+subtitle: '面向中小家具制造厂的多角色 ERP 与二维码批次溯源平台'
+summary: '我的 2020 年大学毕业设计全栈作品。围绕板式家具从原材料采购、开料排产、设备排程、计划审批到打包出库的全链路，构建了老板、员工、商户三角色协同后台与扫码防伪溯源体系。现已制作纯前端只读 Mock 沙盒，无需后端即可完整体验。'
+role: '独立全栈设计与实现（毕业设计）'
+liveUrl: '/demos/fur-admin'
+liveLabel: '进入交互沙盒'
+liveExternal: false
+repoUrl: 'https://github.com/qwe6802557/fur-admin'
+stars: 10
+stack:
+  - 'Vue 2.5'
+  - 'ElementUI'
+  - 'Ant Design Vue 1.5'
+  - 'ECharts 4'
+  - 'Socket.IO'
+  - 'Egg.js 2'
+  - 'Sequelize'
+  - 'MySQL'
+metrics:
+  - label: '核心业务模块'
+    value: '12 个独立视图'
+  - label: '权限角色模型'
+    value: '老板 / 员工 / 商户'
+  - label: '开源获星'
+    value: '10 Stars'
+  - label: '在线演示形态'
+    value: '纯前端零依赖沙盒'
+coverImage: '/images/projects/fur-admin/dashboard.webp'
+gallery:
+  - src: '/images/projects/fur-admin/dashboard.webp'
+    caption: '生产总览驾驶舱：车间产能负载、板材库存占比与日产趋势联动分析'
+    tag: '经营驾驶舱'
+  - src: '/images/projects/fur-admin/approval.webp'
+    caption: '生产计划审批流：支持三角色视角切换、状态检索与工单详情抽屉'
+    tag: '计划审批'
+  - src: '/images/projects/fur-admin/qr-trace.webp'
+    caption: '二维码批次溯源：一物一码绑定开料机台、封边质检与发货商户去向'
+    tag: '扫码溯源'
+  - src: '/images/projects/fur-admin/resources.webp'
+    caption: '原料、机台与班组台账：统一管控板材库存、配件安全线与设备运行态'
+    tag: '资源台账'
+---
+
+## 项目背景与业务建模
+
+2020 年毕业设计期间，调研了传统中小板式家具工厂的真实生产痛点：纸质派工单极易丢失、原材料与五金配件库存口径割裂、生产计划审批周期长，以及家具出厂后一旦出现售后问题难以倒查责任机台与批次。
+
+围绕这套制造业闭环，系统拆分为 **12 个独立业务视图**（`admin`、`approve`、`goods`、`home`、`machine`、`main`、`material`、`merchant`、`package`、`picCode`、`produce`、`staff`），以 MySQL 关系型表结构为底座，通过 Egg.js 与 Sequelize 暴露清晰的分层 REST 接口，并结合 Socket.IO 实现审批变更的实时广播。
+
+## 核心架构决策
+
+### 三角色权限与视图裁剪
+系统针对 **老板（管理决策）**、**车间员工（生产执行）** 与 **合作商户（订单与溯源查询）** 三类角色设计了动态菜单与操作边界。在今天的纯前端 Mock 沙盒中，你可以随时切换顶部角色，实时观察导航菜单与审批操作权限的即时响应。
+
+### 生产计划审批与实时状态同步
+前端通过 Vue 2.5 + ElementUI / Ant Design Vue 混编承载高密度表单与表格状态，当生产主管提交新一批次开料排程后，老板端立即收到待办提醒，审批通过后自动进入车间排产队列并扣减对应板材与封边条库存。
+
+### 二维码一物一码批次溯源
+`picCode` 模块将商品编码、原料批次、加工机台、质检员与发货商户封装成唯一溯源凭证，支持打印粘贴在包装箱外侧，商户与终端客户扫码即可核验生产档案。
+
+## 为什么制作纯前端交互沙盒
+
+2020 年的后端依赖 MySQL 5.7 与特定版本的 Node 运行时，如果只放几张静态截图，很难还原当年真实的交互细节。因此我在博客中专门构建了 `/demos/fur-admin` 纯前端只读交互沙盒：保留了真实 ECharts 可视化图表、三角色权限切换、审批流筛选与详情抽屉、SVG 二维码实时预览以及完整台账查询，零后端成本、永久可访问。

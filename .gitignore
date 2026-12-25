@@ -1,0 +1,9 @@
+dist/
+.astro/
+node_modules/
+.env
+.env.*
+deploy-blog.ps1
+*.log
+.DS_Store
+Thumbs.db

@@ -1,0 +1,104 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectStageCard from '@/components/ProjectStageCard';
+import './styles.css';
+
+interface Props {
+  project: CollectionEntry<'projects'>;
+}
+
+const { project } = Astro.props;
+
+function formatHost(url: string): string {
+  if (url.startsWith('/')) return `blog.yanggenbwebsite.site${url}`;
+  try {
+    const parsed = new URL(url);
+    return `${parsed.host}${parsed.pathname === '/' ? '' : parsed.pathname}`;
+  } catch {
+    return url;
+  }
+}
+---
+
+<article class="studio-shell case-wrap">
+  <header class="case-hero">
+    <div class="flex flex-wrap items-center justify-between gap-3">
+      <a href="/work" class="btn-ghost min-h-[36px] px-3 py-1 text-xs">← 返回代表作列表</a>
+      <span class="era-pill" data-heritage={String(project.data.heritage)}>
+        {project.data.indexLabel} · {project.data.eraTag}
+      </span>
+    </div>
+
+    <div>
+      <h1 class="case-title">{project.data.title}</h1>
+      <p class="mt-2 text-lg font-medium" style="color: var(--text-muted);">
+        {project.data.subtitle}
+      </p>
+    </div>
+
+    <p class="max-w-3xl text-base leading-relaxed" style="color: var(--text-secondary);">
+      {project.data.summary}
+    </p>
+
+    <div class="flex flex-wrap gap-3">
+      <a
+        href={project.data.liveUrl}
+        target={project.data.liveExternal ? '_blank' : undefined}
+        rel={project.data.liveExternal ? 'noreferrer noopener' : undefined}
+        class="btn-primary"
+      >
+        <span>{project.data.liveLabel}</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+      <a
+        href={project.data.repoUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="btn-ghost"
+      >
+        <span>查看 GitHub 源码</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="case-metrics-grid">
+      {project.data.metrics.map((metric) => (
+        <div class="case-metric-box">
+          <div class="text-xs" style="color: var(--text-muted);">{metric.label}</div>
+          <div class="mt-1 font-mono-tabular text-sm font-bold" style="color: var(--text-primary);">
+            {metric.value}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <div class="stack-wrap">
+      {project.data.stack.map((tech) => (
+        <span class="stack-pill">{tech}</span>
+      ))}
+    </div>
+  </header>
+
+  <div class="case-stage-wrap" transition:name={`project-stage-${project.id}`}>
+    <ProjectStageCard
+      client:load
+      projectTitle={project.data.title}
+      displayHost={formatHost(project.data.liveUrl)}
+      slides={project.data.gallery}
+    />
+  </div>
+
+  <div class="case-prose">
+    <slot />
+  </div>
+</article>
+
+<script>
+  import { initCaseStudyAnchors } from './script';
+  document.addEventListener('astro:page-load', initCaseStudyAnchors);
+  initCaseStudyAnchors();
+</script>

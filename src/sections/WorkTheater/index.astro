@@ -1,0 +1,118 @@
+---
+import type { CollectionEntry } from 'astro:content';
+import ProjectStageCard from '@/components/ProjectStageCard';
+import './styles.css';
+
+interface Props {
+  projects: CollectionEntry<'projects'>[];
+}
+
+const { projects } = Astro.props;
+const sorted = [...projects].sort((a, b) => a.data.order - b.data.order);
+
+function formatHost(url: string): string {
+  if (url.startsWith('/')) return `blog.yanggenbwebsite.site${url}`;
+  try {
+    const parsed = new URL(url);
+    return `${parsed.host}${parsed.pathname === '/' ? '' : parsed.pathname}`;
+  } catch {
+    return url;
+  }
+}
+---
+
+<section id="work-theater" class="theater-section">
+  <div class="studio-shell">
+    <div class="section-header-bar" data-reveal>
+      <div>
+        <div class="section-kicker">01 — 03 · FLAGSHIP SYSTEMS</div>
+        <h2 class="section-title">三大全栈代表作</h2>
+      </div>
+      <p class="max-w-md text-sm leading-relaxed" style="color: var(--text-muted);">
+        按时间轴完整保留 2020 毕设到 2026 跨端产品的真实界面与线上入口，支持逐屏切换、大图核验与一键体验。
+      </p>
+    </div>
+
+    <div class="theater-stack">
+      {sorted.map((project) => (
+        <article class="theater-row" data-theater-row data-reveal>
+          <div class="theater-rail">
+            <div class="era-pill" data-heritage={String(project.data.heritage)}>
+              <span>{project.data.indexLabel}</span>
+              <span>·</span>
+              <span>{project.data.eraTag}</span>
+            </div>
+
+            <div>
+              <h3 class="project-title">{project.data.title}</h3>
+              <p class="mt-1.5 text-sm font-medium" style="color: var(--text-muted);">
+                {project.data.subtitle}
+              </p>
+            </div>
+
+            <p class="project-summary">{project.data.summary}</p>
+
+            <div class="metrics-mini-grid">
+              {project.data.metrics.map((metric) => (
+                <div>
+                  <div class="text-[11px]" style="color: var(--text-muted);">{metric.label}</div>
+                  <div class="mt-0.5 font-mono-tabular text-xs font-semibold" style="color: var(--text-primary);">
+                    {metric.value}
+                  </div>
+                </div>
+              ))}
+            </div>
+
+            <div class="stack-wrap">
+              {project.data.stack.map((tech) => (
+                <span class="stack-pill">{tech}</span>
+              ))}
+            </div>
+
+            <div class="theater-actions">
+              <a
+                href={project.data.liveUrl}
+                target={project.data.liveExternal ? '_blank' : undefined}
+                rel={project.data.liveExternal ? 'noreferrer noopener' : undefined}
+                class="btn-primary"
+              >
+                <span>{project.data.liveLabel}</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9"></path>
+                </svg>
+              </a>
+
+              <a href={`/work/${project.id}`} class="btn-ghost">
+                架构深读
+              </a>
+
+              <a
+                href={project.data.repoUrl}
+                target="_blank"
+                rel="noreferrer noopener"
+                class="btn-ghost"
+              >
+                GitHub 源码
+              </a>
+            </div>
+          </div>
+
+          <div transition:name={`project-stage-${project.id}`}>
+            <ProjectStageCard
+              client:visible
+              projectTitle={project.data.title}
+              displayHost={formatHost(project.data.liveUrl)}
+              slides={project.data.gallery}
+            />
+          </div>
+        </article>
+      ))}
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initWorkTheaterHighlight } from './script';
+  document.addEventListener('astro:page-load', initWorkTheaterHighlight);
+  initWorkTheaterHighlight();
+</script>

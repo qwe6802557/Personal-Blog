@@ -1,0 +1,78 @@
+---
+import { SITE_CONFIG } from '@/data/siteConfig';
+import './styles.css';
+
+const currentYear = new Date().getFullYear();
+---
+
+<footer class="site-footer">
+  <div class="studio-shell">
+    <div class="footer-grid">
+      <div>
+        <div class="footer-brand">{SITE_CONFIG.brand}</div>
+        <p class="footer-desc">
+          记录全栈系统的设计权衡、代码重构与长期演进。从 2020 年毕业设计到 2026 年跨端产品落地，所有代表作均支持线上体验与源码核验。
+        </p>
+      </div>
+
+      <div>
+        <div class="footer-heading">Live Systems</div>
+        <ul class="footer-list">
+          {SITE_CONFIG.liveProducts.map((product) => (
+            <li>
+              <a
+                class="footer-link"
+                href={product.url}
+                target={product.url.startsWith('http') ? '_blank' : undefined}
+                rel={product.url.startsWith('http') ? 'noreferrer noopener' : undefined}
+              >
+                <span>{product.name}</span>
+                <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" class="opacity-70" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9"></path>
+                </svg>
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div>
+        <div class="footer-heading">Navigation</div>
+        <ul class="footer-list">
+          {SITE_CONFIG.navItems.map((item) => (
+            <li>
+              <a class="footer-link" href={item.href}>{item.label}</a>
+            </li>
+          ))}
+          <li>
+            <a class="footer-link" href={SITE_CONFIG.githubUrl} target="_blank" rel="noreferrer noopener">
+              GitHub 主页 (@qwe6802557)
+            </a>
+          </li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-bottom">
+      <span class="font-mono-tabular">&copy; 2020 — {currentYear} {SITE_CONFIG.author}</span>
+      <div class="flex flex-wrap items-center gap-4">
+        <a
+          class="footer-link font-mono-tabular text-xs"
+          href={SITE_CONFIG.repoUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          Astro 5 · React 19
+        </a>
+        <a
+          class="footer-link font-mono-tabular text-xs"
+          href={SITE_CONFIG.icpUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          {SITE_CONFIG.icpNumber}
+        </a>
+      </div>
+    </div>
+  </div>
+</footer>

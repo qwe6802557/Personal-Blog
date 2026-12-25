@@ -1,0 +1,78 @@
+---
+import { CAREER_TIMELINE, SITE_CONFIG } from '@/data/siteConfig';
+import './styles.css';
+---
+
+<section class="about-wrap">
+  <div class="studio-shell">
+    <div class="section-header-bar mb-8">
+      <div>
+        <div class="section-kicker">ABOUT THE ENGINEER</div>
+        <h1 class="section-title">关于杨根与六年工程演进</h1>
+      </div>
+      <a
+        href={SITE_CONFIG.githubUrl}
+        target="_blank"
+        rel="noreferrer noopener"
+        class="btn-primary"
+      >
+        <span>访问 GitHub 主页</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="about-grid">
+      <div class="about-card spotlight-surface h-fit">
+        <div class="section-kicker">ENGINEERING PHILOSOPHY</div>
+        <h2 class="mt-2 text-xl font-bold">克制、清晰、可长期演进的软件</h2>
+        <p class="mt-3 text-sm leading-7" style="color: var(--text-secondary);">
+          从 2020 年毕业设计里的第一套家具厂全流程管理系统开始，我始终偏爱把需求从数据模型、服务端协议一直打磨到顺手的交互细节。
+        </p>
+        <p class="mt-3 text-sm leading-7" style="color: var(--text-secondary);">
+          相比华而不实的特效堆砌，我更在意代码边界是否干净、每个模块是否能控制在轻松阅读的体积内、以及产品在真实网络和跨端环境下能否稳定运行。
+        </p>
+
+        <div class="mt-6 pt-5 border-t flex flex-col gap-2.5" style="border-color: var(--border-hairline);">
+          <div class="font-mono-tabular text-xs" style="color: var(--text-muted);">ONLINE PRESENCE</div>
+          {SITE_CONFIG.liveProducts.map((product) => (
+            <a
+              href={product.url}
+              target={product.url.startsWith('http') ? '_blank' : undefined}
+              rel={product.url.startsWith('http') ? 'noreferrer noopener' : undefined}
+              class="btn-ghost justify-between"
+            >
+              <span>{product.name}</span>
+              <span class="font-mono-tabular text-xs inline-flex items-center gap-1" style="color: var(--accent-primary);">
+                <span>{product.note}</span>
+                <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <path d="M7 17 17 7M8 7h9v9"></path>
+                </svg>
+              </span>
+            </a>
+          ))}
+        </div>
+      </div>
+
+      <div class="timeline-list">
+        {CAREER_TIMELINE.map((entry) => (
+          <article class="timeline-item spotlight-surface">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+              <span class="era-pill" data-heritage={String(Boolean(entry.heritage))}>
+                {entry.year} · {entry.phase}
+              </span>
+            </div>
+            <h3 class="text-lg font-bold">{entry.title}</h3>
+            <p class="text-sm leading-7" style="color: var(--text-secondary);">{entry.detail}</p>
+            <div class="stack-wrap pt-1">
+              {entry.stack.map((tech) => (
+                <span class="stack-pill">{tech}</span>
+              ))}
+            </div>
+          </article>
+        ))}
+      </div>
+    </div>
+  </div>
+</section>

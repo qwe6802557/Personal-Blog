@@ -1,0 +1,125 @@
+.theater-section {
+  padding: 3.5rem 0 5rem;
+}
+
+.section-header-bar {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 3rem;
+  padding-bottom: 1.25rem;
+  border-bottom: 1px solid var(--border-hairline);
+}
+
+.section-kicker {
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--accent-primary);
+}
+
+.section-title {
+  margin-top: 0.45rem;
+  font-size: clamp(1.65rem, 2.8vw, 2.35rem);
+  font-weight: 700;
+}
+
+.theater-stack {
+  display: flex;
+  flex-direction: column;
+  gap: 5rem;
+}
+
+.theater-row {
+  display: grid;
+  gap: 2.25rem;
+  grid-template-columns: 1fr;
+  align-items: start;
+}
+
+@media (min-width: 1024px) {
+  .theater-row {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: 3.25rem;
+  }
+}
+
+.theater-rail {
+  display: flex;
+  flex-direction: column;
+  gap: 1.05rem;
+}
+
+@media (min-width: 1024px) {
+  .theater-rail {
+    position: sticky;
+    top: 6.25rem;
+  }
+}
+
+.era-pill {
+  width: fit-content;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.3rem 0.75rem;
+  border-radius: var(--radius-pill);
+  font-family: var(--font-mono);
+  font-size: 0.74rem;
+  font-weight: 600;
+  background-color: var(--accent-soft);
+  color: var(--accent-primary);
+}
+
+.era-pill[data-heritage='true'] {
+  background-color: var(--accent-heritage-soft);
+  color: var(--accent-heritage);
+}
+
+.project-title {
+  font-size: clamp(1.4rem, 2.2vw, 1.85rem);
+  font-weight: 700;
+  line-height: 1.25;
+}
+
+.project-summary {
+  font-size: 0.94rem;
+  line-height: 1.76;
+  color: var(--text-secondary);
+}
+
+.stack-wrap {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.4rem;
+}
+
+.stack-pill {
+  padding: 0.24rem 0.6rem;
+  border-radius: 6px;
+  border: 1px solid var(--border-hairline);
+  background-color: var(--bg-surface);
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  color: var(--text-secondary);
+}
+
+.metrics-mini-grid {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0.65rem;
+  padding: 0.85rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-subtle);
+  border: 1px solid var(--border-hairline);
+}
+
+.theater-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.6rem;
+  padding-top: 0.25rem;
+}

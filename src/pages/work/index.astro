@@ -1,0 +1,16 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout/index.astro';
+import WorkTheater from '@/sections/WorkTheater/index.astro';
+import ArchiveLedger from '@/sections/ArchiveLedger/index.astro';
+
+const projects = await getCollection('projects');
+---
+
+<BaseLayout
+  title="全栈代表作与开源归档"
+  description="展示 2020 毕业设计 fur-admin、AI-Chat-Project（ERJ Chat & ERJ Code）与 Cloud-Notes-Software（囧人云笔记）的完整截图与在线体验入口。"
+>
+  <WorkTheater projects={projects} />
+  <ArchiveLedger />
+</BaseLayout>

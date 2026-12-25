@@ -1,0 +1,155 @@
+---
+import fs from 'node:fs';
+import path from 'node:path';
+import './styles.css';
+
+const mediaDir = path.resolve(process.cwd(), 'public/media');
+const hasAmbientVideo =
+  fs.existsSync(path.join(mediaDir, 'hero-ambient.webm')) ||
+  fs.existsSync(path.join(mediaDir, 'hero-ambient.mp4'));
+const hasWebm = fs.existsSync(path.join(mediaDir, 'hero-ambient.webm'));
+const hasMp4 = fs.existsSync(path.join(mediaDir, 'hero-ambient.mp4'));
+const hasPoster = fs.existsSync(path.join(mediaDir, 'hero-poster.webp'));
+---
+
+<section class="hero-section">
+  <div class="studio-shell">
+    <div class="hero-grid">
+      <div data-reveal>
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-dot" aria-hidden="true"></span>
+          <span>FULL-STACK ENGINEER · 2020 — 2026</span>
+        </div>
+
+        <h1 class="hero-headline">
+          构建可演进的全栈系统，
+          <br />
+          从
+          <a href="/work/01-fur-admin" class="inline-thumb" title="2020 毕设 fur-admin">
+            <img src="/images/projects/fur-admin/dashboard.webp" alt="fur-admin 界面预览" loading="eager" />
+          </a>
+          制造管理到
+          <a href="/work/02-ai-chat-project" class="inline-thumb" title="AI-Chat-Project">
+            <img src="/images/projects/ai-chat/erj-code-workbench.webp" alt="ERJ Code 界面预览" loading="eager" />
+          </a>
+          编码代理与
+          <a href="/work/03-cloud-notes-software" class="inline-thumb" title="Cloud-Notes-Software">
+            <img src="/images/projects/cloud-notes/workbench.webp" alt="囧人云笔记界面预览" loading="eager" />
+          </a>
+          加密云笔记。
+        </h1>
+
+        <p class="hero-lead">
+          你好，我是杨根（<span class="font-mono-tabular">@qwe6802557</span>）。这里收录我六年来的三套完整全栈作品与一线工程手记——每个代表作均配备真实截图、源码仓库以及可直接点击进入的线上体验或交互沙盒。
+        </p>
+
+        <div class="hero-actions">
+          <a href="#work-theater" class="btn-primary">
+            <span>探索三大代表作</span>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M12 5v14m0 0-6-6m6 6 6-6"></path>
+            </svg>
+          </a>
+          <a href="/blog" class="btn-ghost">阅读工程文章</a>
+        </div>
+
+        <div class="hero-metrics-strip">
+          <div>
+            <div class="hero-metric-num">03</div>
+            <div class="hero-metric-label">全栈旗舰代表作</div>
+          </div>
+          <div>
+            <div class="hero-metric-num">100%</div>
+            <div class="hero-metric-label">线上可点击体验</div>
+          </div>
+          <div>
+            <div class="hero-metric-num">2020–26</div>
+            <div class="hero-metric-label">六年架构演进档案</div>
+          </div>
+        </div>
+      </div>
+
+      <div data-reveal data-reveal-delay="0.08">
+        <div class="optical-stage spotlight-surface" data-hero-stage>
+          <div class="optical-viewport">
+            {hasAmbientVideo ? (
+              <video
+                class="optical-video"
+                data-hero-video
+                autoplay
+                muted
+                loop
+                playsinline
+                preload="metadata"
+                poster={hasPoster ? '/media/hero-poster.webp' : undefined}
+              >
+                {hasWebm && <source src="/media/hero-ambient.webm" type="video/webm" />}
+                {hasMp4 && <source src="/media/hero-ambient.mp4" type="video/mp4" />}
+              </video>
+            ) : (
+              <div class="w-full h-full flex items-center justify-center p-6">
+                <svg viewBox="0 0 420 260" class="w-full h-full" aria-hidden="true">
+                  <defs>
+                    <linearGradient id="prismCobalt" x1="0%" y1="0%" x2="100%" y2="100%">
+                      <stop offset="0%" stop-color="#0958D9" stop-opacity="0.34" />
+                      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0.08" />
+                    </linearGradient>
+                    <linearGradient id="prismAmber" x1="0%" y1="100%" x2="100%" y2="0%">
+                      <stop offset="0%" stop-color="#B45309" stop-opacity="0.28" />
+                      <stop offset="100%" stop-color="#F59E0B" stop-opacity="0.06" />
+                    </linearGradient>
+                  </defs>
+                  <rect x="44" y="34" width="210" height="145" rx="16" fill="url(#prismCobalt)" stroke="rgba(9,88,217,0.28)" />
+                  <rect x="165" y="78" width="210" height="145" rx="16" fill="url(#prismAmber)" stroke="rgba(180,83,9,0.28)" />
+                  <line x1="44" y1="106" x2="375" y2="106" stroke="rgba(100,116,139,0.22)" stroke-dasharray="4 6" />
+                </svg>
+              </div>
+            )}
+          </div>
+
+          <div class="optical-meta">
+            <div class="optical-row">
+              <span class="font-mono-tabular font-semibold" style="color: var(--text-primary);">
+                SYSTEM TRAJECTORY
+              </span>
+              <span class="font-mono-tabular" style="color: var(--accent-primary);">
+                LIVE PORTFOLIO
+              </span>
+            </div>
+
+            <div class="trajectory-bar">
+              <a href="/demos/fur-admin" class="trajectory-node">
+                <div class="font-mono-tabular text-[11px]" style="color: var(--accent-heritage);">01 · 2020</div>
+                <div class="mt-0.5 text-xs font-semibold">fur-admin</div>
+              </a>
+              <a
+                href="https://aichat.yanggenbwebsite.site"
+                target="_blank"
+                rel="noreferrer noopener"
+                class="trajectory-node"
+              >
+                <div class="font-mono-tabular text-[11px]" style="color: var(--accent-primary);">02 · 2025</div>
+                <div class="mt-0.5 text-xs font-semibold">ERJ Chat</div>
+              </a>
+              <a
+                href="https://notes.yanggenbwebsite.site/welcome"
+                target="_blank"
+                rel="noreferrer noopener"
+                class="trajectory-node"
+              >
+                <div class="font-mono-tabular text-[11px]" style="color: var(--accent-primary);">03 · 2026</div>
+                <div class="mt-0.5 text-xs font-semibold">Cloud Notes</div>
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<script>
+  import { initStudioHeroMotion } from './script';
+  document.addEventListener('astro:page-load', initStudioHeroMotion);
+  initStudioHeroMotion();
+</script>

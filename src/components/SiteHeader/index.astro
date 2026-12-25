@@ -1,0 +1,100 @@
+---
+import { SITE_CONFIG } from '@/data/siteConfig';
+import './styles.css';
+
+interface Props {
+  currentPath: string;
+}
+
+const { currentPath } = Astro.props;
+
+function isNavActive(href: string, pathname: string): boolean {
+  if (href === '/') return pathname === '/';
+  return pathname === href || pathname.startsWith(`${href}/`);
+}
+---
+
+<header class="site-header">
+  <div class="studio-shell">
+    <div class="site-header-inner">
+      <a class="brand-mark" href="/">
+        <span class="brand-badge" aria-hidden="true">YG</span>
+        <span>{SITE_CONFIG.brand}</span>
+      </a>
+
+      <nav class="header-nav" aria-label="主导航">
+        {SITE_CONFIG.navItems.map((item) => (
+          <a
+            href={item.href}
+            class="nav-link"
+            data-active={String(isNavActive(item.href, currentPath))}
+          >
+            {item.label}
+          </a>
+        ))}
+      </nav>
+
+      <div class="header-actions">
+        <button
+          type="button"
+          class="cmd-trigger"
+          data-palette-trigger
+          aria-label="打开全局快捷搜索"
+        >
+          <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="11" cy="11" r="8"></circle>
+            <path d="m21 21-4.3-4.3"></path>
+          </svg>
+          <span class="hidden sm:inline">检索作品与文章</span>
+          <kbd class="cmd-kbd">Ctrl K</kbd>
+        </button>
+
+        <button
+          type="button"
+          class="icon-control"
+          data-theme-toggle
+          aria-label="切换纸墨浅色与墨炭深色主题"
+          title="切换主题"
+        >
+          <svg class="theme-icon-moon" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"></path>
+          </svg>
+          <svg class="theme-icon-sun" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2m-7.07-15.07 1.41 1.41m11.32 11.32 1.41 1.41M2 12h2m16 0h2m-15.66 6.36-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+
+        <button
+          type="button"
+          class="icon-control mobile-menu-btn"
+          data-mobile-menu-toggle
+          aria-label="展开导航菜单"
+          aria-expanded="false"
+        >
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <path d="M4 7h16M4 12h16M4 17h16"></path>
+          </svg>
+        </button>
+      </div>
+    </div>
+
+    <nav class="mobile-drawer" data-mobile-drawer data-open="false" aria-label="移动端导航">
+      {SITE_CONFIG.navItems.map((item) => (
+        <a
+          href={item.href}
+          class="nav-link"
+          data-active={String(isNavActive(item.href, currentPath))}
+        >
+          {item.label}
+        </a>
+      ))}
+    </nav>
+  </div>
+</header>
+
+<script>
+  import { bindSiteHeaderInteractions } from './script';
+  document.addEventListener('astro:page-load', bindSiteHeaderInteractions);
+  bindSiteHeaderInteractions();
+</script>

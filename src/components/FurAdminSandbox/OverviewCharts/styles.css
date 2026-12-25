@@ -1,0 +1,65 @@
+.fur-kpi-grid {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(auto-fit, minmax(195px, 1fr));
+}
+
+.fur-kpi-card {
+  padding: 1.1rem 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.fur-kpi-label {
+  font-size: 0.8rem;
+  color: var(--text-muted);
+}
+
+.fur-kpi-value {
+  margin-top: 0.45rem;
+  font-family: var(--font-display);
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--text-primary);
+}
+
+.fur-kpi-delta {
+  margin-top: 0.35rem;
+  display: inline-block;
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: var(--accent-primary);
+}
+
+.fur-chart-grid {
+  margin-top: 1.25rem;
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+
+@media (min-width: 1024px) {
+  .fur-chart-grid {
+    grid-template-columns: 1.45fr 1fr;
+  }
+}
+
+.fur-chart-panel {
+  padding: 1.2rem;
+  border-radius: var(--radius-md);
+  background-color: var(--bg-surface);
+  border: 1px solid var(--border-hairline);
+}
+
+.fur-chart-title {
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text-primary);
+  margin-bottom: 0.75rem;
+}
+
+.fur-chart-canvas {
+  width: 100%;
+  height: 260px;
+}

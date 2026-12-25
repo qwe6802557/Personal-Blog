@@ -1,0 +1,20 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout/index.astro';
+import StudioHero from '@/sections/StudioHero/index.astro';
+import WorkTheater from '@/sections/WorkTheater/index.astro';
+import ArchiveLedger from '@/sections/ArchiveLedger/index.astro';
+import LatestPosts from '@/sections/LatestPosts/index.astro';
+
+const [projects, posts] = await Promise.all([
+  getCollection('projects'),
+  getCollection('blog')
+]);
+---
+
+<BaseLayout>
+  <StudioHero />
+  <WorkTheater projects={projects} />
+  <ArchiveLedger />
+  <LatestPosts posts={posts} />
+</BaseLayout>

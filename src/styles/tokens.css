@@ -1,0 +1,67 @@
+:root {
+  --bg-canvas: #F8FAFC;
+  --bg-surface: #FFFFFF;
+  --bg-subtle: #F1F5F9;
+  --bg-elevated: rgba(255, 255, 255, 0.86);
+  --bg-code-bar: #EEF2F6;
+
+  --text-primary: #0F172A;
+  --text-secondary: #334155;
+  --text-muted: #64748B;
+
+  --border-hairline: rgba(15, 23, 42, 0.08);
+  --border-strong: rgba(15, 23, 42, 0.16);
+
+  --accent-primary: #0958D9;
+  --accent-primary-hover: #0747B3;
+  --accent-soft: rgba(9, 88, 217, 0.08);
+  --accent-spotlight: rgba(9, 88, 217, 0.22);
+
+  --accent-heritage: #B45309;
+  --accent-heritage-soft: rgba(180, 83, 9, 0.09);
+
+  --grid-dot: rgba(15, 23, 42, 0.055);
+  --shadow-stage: 0 24px 60px -28px rgba(15, 23, 42, 0.16), 0 4px 16px -6px rgba(15, 23, 42, 0.06);
+  --shadow-card: 0 10px 30px -18px rgba(15, 23, 42, 0.12);
+
+  --font-display: 'Plus Jakarta Sans', 'Noto Sans SC', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-body: 'Noto Sans SC', 'Plus Jakarta Sans', 'PingFang SC', 'Microsoft YaHei', sans-serif;
+  --font-literary: 'LXGW WenKai Screen', 'Noto Serif SC', 'Noto Sans SC', serif;
+  --font-mono: 'JetBrains Mono', ui-monospace, SFMono-Regular, Menlo, monospace;
+
+  --radius-sm: 8px;
+  --radius-md: 12px;
+  --radius-lg: 18px;
+  --radius-pill: 9999px;
+
+  --ease-spring: cubic-bezier(0.22, 1, 0.36, 1);
+  --ease-tactile: cubic-bezier(0.16, 1, 0.3, 1);
+  --container-max: 1240px;
+}
+
+:root[data-theme='dark'] {
+  --bg-canvas: #0B1120;
+  --bg-surface: #111827;
+  --bg-subtle: #1E293B;
+  --bg-elevated: rgba(17, 24, 39, 0.84);
+  --bg-code-bar: #172133;
+
+  --text-primary: #F8FAFC;
+  --text-secondary: #CBD5E1;
+  --text-muted: #94A3B8;
+
+  --border-hairline: rgba(248, 250, 252, 0.09);
+  --border-strong: rgba(248, 250, 252, 0.18);
+
+  --accent-primary: #38BDF8;
+  --accent-primary-hover: #7DD3FC;
+  --accent-soft: rgba(56, 189, 248, 0.12);
+  --accent-spotlight: rgba(56, 189, 248, 0.28);
+
+  --accent-heritage: #F59E0B;
+  --accent-heritage-soft: rgba(245, 158, 11, 0.14);
+
+  --grid-dot: rgba(248, 250, 252, 0.06);
+  --shadow-stage: 0 28px 68px -28px rgba(2, 6, 23, 0.72), 0 4px 20px -6px rgba(2, 6, 23, 0.45);
+  --shadow-card: 0 12px 32px -16px rgba(2, 6, 23, 0.6);
+}

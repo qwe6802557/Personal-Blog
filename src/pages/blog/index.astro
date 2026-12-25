@@ -1,0 +1,14 @@
+---
+import { getCollection } from 'astro:content';
+import BaseLayout from '@/layouts/BaseLayout/index.astro';
+import BlogArchive from '@/sections/BlogArchive/index.astro';
+
+const posts = await getCollection('blog');
+---
+
+<BaseLayout
+  title="工程志与架构复盘"
+  description="全栈架构实践、跨端加密同步、AI 编码智能体与工程治理手记。"
+>
+  <BlogArchive posts={posts} />
+</BaseLayout>

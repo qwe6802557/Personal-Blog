@@ -1,0 +1,69 @@
+---
+order: 3
+indexLabel: '03 / 2025—2026'
+year: '2025—2026'
+eraTag: '跨端云笔记 · 零知识加密与离线同步'
+heritage: false
+title: 'Cloud-Notes-Software（囧人云笔记）'
+subtitle: '支持 AES-GCM-256 端到端加密、知识图谱与 Local-First 的全平台笔记系统'
+summary: '覆盖 Web、Electron 桌面端与 React Native / Expo 移动端的全栈个人知识库。内置零知识端到端加密保险箱、双向链接知识图谱、版本 Diff 回溯、离线队列乐观锁同步与 AI 写作助手；近期完成了五阶段全栈工业级重构，实现 0 个超 500 行大文件与全链路零警告。'
+role: '全栈架构师与独立开发者'
+liveUrl: 'https://notes.yanggenbwebsite.site/welcome'
+liveLabel: '访问线上体验'
+liveExternal: true
+repoUrl: 'https://github.com/qwe6802557/Cloud-Notes-Software'
+stars: 7
+stack:
+  - 'React 18'
+  - 'Ant Design 5'
+  - 'ByteMD'
+  - 'Electron 33'
+  - 'React Native / Expo'
+  - 'Express 5'
+  - 'MongoDB'
+  - 'AES-GCM-256'
+metrics:
+  - label: '全端覆盖'
+    value: 'Web / Windows / Android'
+  - label: '工程健康度'
+    value: '0 大文件 · 0 Lint 警告'
+  - label: '安全底座'
+    value: 'PBKDF2 + AES-GCM-256'
+  - label: '开源获星'
+    value: '7 Stars'
+coverImage: '/images/projects/cloud-notes/workbench.webp'
+gallery:
+  - src: '/images/projects/cloud-notes/workbench.webp'
+    caption: '主编辑工作台：目录树、ByteMD 双栏 Markdown 编辑与实时同步指示'
+    tag: '编辑工作台'
+  - src: '/images/projects/cloud-notes/split-dark.webp'
+    caption: '深色分屏模式：独立双笔记对照编辑与护眼墨炭主题'
+    tag: '深色分屏'
+  - src: '/images/projects/cloud-notes/knowledge-graph.webp'
+    caption: '全局知识图谱：基于双向链接实时解析笔记关系网络'
+    tag: '知识图谱'
+  - src: '/images/projects/cloud-notes/version-diff.webp'
+    caption: '历史版本 Diff 回溯：逐行对比修订差异并支持一键恢复'
+    tag: '版本回溯'
+  - src: '/images/projects/cloud-notes/command-palette.webp'
+    caption: 'Ctrl+K 全局命令面板：毫秒级检索笔记、标签与快捷动作'
+    tag: '快捷命令'
+  - src: '/images/projects/cloud-notes/landing.webp'
+    caption: '品牌欢迎页与多端下载中心：同步分发 Web、Windows 与 Android 安装包'
+    tag: '产品官网'
+---
+
+## 为什么重新造一个云笔记
+
+市面上并不缺少笔记工具，但很难同时满足四个条件：**数据完全掌控在自有服务器**、**私密笔记在离开设备前就完成端到端加密**、**断网环境仍能流畅写作并在恢复网络后无损合并**，以及**在 Web、Windows 桌面端与 Android 手机端保持一致的轻量体验**。
+
+## 核心技术攻坚
+
+### 零知识加密保险箱（PBKDF2 + AES-GCM-256）
+保险箱密钥完全在客户端通过 PBKDF2 派生并经 AES-GCM-256 加密密文后上传，服务端仅存储密文与盐值，不具备解密能力。针对移动端 React Native Hermes 引擎缺乏原生 Web Crypto 的特性，抽象了统一异步加密接口层，保证三端密文 100% 互通。
+
+### Local-First 离线队列与乐观锁冲突消解
+编辑器的每次保存都会先落盘本地队列，再以 `baseVersion` 乐观锁推送至 Express 5 + MongoDB 服务端。遇到多端并发编辑触发 `409 Conflict` 时，通过结构化冲突解决流保留双方内容，避免静默覆盖。
+
+### 五阶段全栈工程深度重构（v1.0.36）
+在持续迭代后，项目曾出现 21 个超过 500 行的膨胀文件。2026 年底我专门发起了一轮不改业务语义、只提架构纯度的五阶段治理：按职责将路由、控制器、Hook、组件模板与样式彻底拆解，统一类型边界，并引入自动化工程宪法测试守卫，最终将三端巨型文件数清零（`21 -> 0`），`eslint --max-warnings=0` 与全部单测 100% 绿灯上线。

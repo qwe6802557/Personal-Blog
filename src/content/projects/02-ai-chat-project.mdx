@@ -1,0 +1,69 @@
+---
+order: 2
+indexLabel: '02 / 2025—2026'
+year: '2025—2026'
+eraTag: 'AI 对话平台 · 桌面编码智能体'
+heritage: false
+title: 'AI-Chat-Project（ERJ Chat & ERJ Code）'
+subtitle: '多模型对话工作台、可视化 Workflow 编排与桌面端 AI 编码代理'
+summary: '集多模态 AI 聊天平台（ERJ Chat）与 Electron 桌面编码智能体（ERJ Code）于一体的全栈工程。覆盖流式对话、RAG 知识库检索、可视化 DAG 工作流编排、全链路 Trace 观测、插件市场及代码 Diff 审查工作台，并已完整部署线上体验环境。'
+role: '全栈架构师与独立开发者'
+liveUrl: 'https://aichat.yanggenbwebsite.site'
+liveLabel: '访问线上体验'
+liveExternal: true
+repoUrl: 'https://github.com/qwe6802557/AI-Chat-Project'
+stars: 6
+stack:
+  - 'Vue 3'
+  - 'TypeScript'
+  - 'Vite'
+  - 'Electron'
+  - 'NestJS'
+  - 'PostgreSQL'
+  - 'Flutter'
+  - 'SSE / WebSocket'
+metrics:
+  - label: '产品形态'
+    value: 'Web + Electron + Flutter'
+  - label: '核心引擎'
+    value: '对话 / RAG / Workflow / Coding Agent'
+  - label: '线上地址'
+    value: 'aichat.yanggenbwebsite.site'
+  - label: '开源获星'
+    value: '6 Stars'
+coverImage: '/images/projects/ai-chat/erj-code-workbench.webp'
+gallery:
+  - src: '/images/projects/ai-chat/erj-code-workbench.webp'
+    caption: 'ERJ Code 桌面编码智能体：多会话工具调用、文件变更追踪与实时终端输出'
+    tag: 'ERJ Code'
+  - src: '/images/projects/ai-chat/erj-code-diff.webp'
+    caption: '代码变更 Diff 审查视图：行级差异对比与受控补丁应用'
+    tag: 'Diff 审查'
+  - src: '/images/projects/ai-chat/chat.webp'
+    caption: 'ERJ Chat 主对话工作台：多模型流式输出、思考过程折叠与上下文管理'
+    tag: '多模型对话'
+  - src: '/images/projects/ai-chat/workflow.webp'
+    caption: '可视化 Workflow 编排画布：节点串联、条件分支与运行态高亮'
+    tag: '工作流编排'
+  - src: '/images/projects/ai-chat/knowledge.webp'
+    caption: '知识库与 RAG 检索：文档切片入库、向量召回与引用溯源'
+    tag: 'RAG 知识库'
+  - src: '/images/projects/ai-chat/landing.webp'
+    caption: '产品视觉落地页：清晰的模块导览与多端架构呈现'
+    tag: '产品落地页'
+---
+
+## 从通用聊天走向可执行编码智能体
+
+早期的 AI 应用往往停留在“单轮问答包装层”。在 `AI-Chat-Project` 的演进过程中，我将其拆分为两条相互支撑的产品线：面向日常知识检索与编排的 **ERJ Chat（Web + Flutter）**，以及面向真实代码仓库读写、补丁审查和插件扩展的 **ERJ Code（Electron 桌面端）**。
+
+## 关键工程设计
+
+### 统一多模型路由与流式状态机
+后端基于 NestJS + PostgreSQL 构建，将不同模型供应商的流式分片、推理链（Reasoning Trace）与工具调用（Tool Calls）规整为统一事件协议，前端通过确定性状态机消费增量分片，彻底消除流式渲染时的光标抖动与断流脏状态。
+
+### ERJ Code 桌面工作台与受控 Diff 审查
+在 Electron 桌面环境中，将本地文件系统读写、命令执行与 Diff 预览解耦在受控 IPC 通道内。智能体提出的每一次修改都会先生成结构化行级对比视图，支持按文件审查、回滚与遥测追踪，兼顾自动化效率与代码安全性。
+
+### 可视化 Workflow 与可观测 Trace
+内置节点式 DAG 工作流编辑器与 Trace 调用链路面板，能把复杂 Prompt 拆解为检索、提取、校验与汇总等独立步骤，逐节点查看耗时、Token 消耗与中间输出，避免“黑盒提示词”难以调优的问题。

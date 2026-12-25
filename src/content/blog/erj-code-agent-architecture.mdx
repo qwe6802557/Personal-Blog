@@ -1,0 +1,36 @@
+---
+title: '从对话窗口到编码代理：ERJ Code 桌面智能体的受控 Diff 与工具编排设计'
+description: '分享构建 AI-Chat-Project 中 ERJ Code 桌面端编码智能体的工程思考：如何让流式推理、本地工具调用与人工 Diff 审查形成可靠闭环。'
+pubDate: 2026-10-06
+category: 'AI 工程'
+tags: ['AI Agent', 'Electron', 'Vue 3', 'NestJS', 'Diff']
+readingMinutes: 6
+featured: true
+relatedProject: '02-ai-chat-project'
+---
+
+## 为什么代码代理必须把“可审查性”放在首位
+
+当 AI 从单纯的对话问答升级为可以读写本地仓库、执行终端指令的编码代理（Coding Agent）时，交互设计的核心矛盾不再是“模型回答得够不够快”，而是**开发者能否在每一秒都清楚它改了什么、为什么改，以及能否瞬间撤销**。
+
+在构建 `ERJ Code`（`AI-Chat-Project` 的桌面端核心模块）时，我围绕**受控执行边界**与**流式状态透明化**做了三层解耦。
+
+## 统一流式事件协议
+
+不同大模型在输出推理过程、Markdown 正文与结构化 Tool Call 时的增量分片风格差异很大。NestJS 服务端在 SSE 出口层将所有模型响应统一归一化为有限状态事件：
+
+```ts
+export type AgentStreamEvent =
+  | { type: 'reasoning_delta'; content: string }
+  | { type: 'text_delta'; content: string }
+  | { type: 'tool_call'; callId: string; name: string; args: Record<string, unknown> }
+  | { type: 'tool_result'; callId: string; ok: boolean; summary: string }
+  | { type: 'diff_proposal'; filePath: string; hunks: number }
+  | { type: 'done'; usage: { promptTokens: number; completionTokens: number } };
+```
+
+前端工作台因此不再需要针对特定厂商写条件分支，无论是对话流、工作流节点还是遥测面板，都消费同一份确定性事件流。
+
+## 沙盒式 IPC 与行级 Diff 工作台
+
+Electron 渲染层严格禁止直接暴露 Node 文件系统权限，所有读写均通过白名单化的 preload IPC 网关转发，并在主进程校验目标路径是否位于当前工作区根目录内。对于每一次源码改动，系统优先渲染结构化 Diff 审查界面与变更统计，配合实时终端日志与 Trace 追踪面板，让 AI 协作既高效又可控。

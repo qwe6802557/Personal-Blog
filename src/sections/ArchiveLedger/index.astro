@@ -1,0 +1,47 @@
+---
+import { ARCHIVE_PROJECTS } from '@/data/archiveProjects';
+import './styles.css';
+---
+
+<section class="archive-section" data-reveal>
+  <div class="studio-shell">
+    <div class="section-header-bar mb-6">
+      <div>
+        <div class="section-kicker">ARCHIVE LEDGER</div>
+        <h2 class="section-title">早期与实验性开源归档</h2>
+      </div>
+      <a
+        href="https://github.com/qwe6802557?tab=repositories"
+        target="_blank"
+        rel="noreferrer noopener"
+        class="btn-ghost"
+      >
+        <span>查看全部 GitHub 仓库</span>
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+          <path d="M7 17 17 7M8 7h9v9"></path>
+        </svg>
+      </a>
+    </div>
+
+    <div class="archive-ledger">
+      {ARCHIVE_PROJECTS.map((item) => (
+        <a
+          class="archive-row"
+          href={item.repoUrl}
+          target="_blank"
+          rel="noreferrer noopener"
+        >
+          <span class="archive-year font-mono-tabular">{item.year}</span>
+          <span class="archive-name">{item.name}</span>
+          <span class="archive-summary">{item.summary}</span>
+          <span class="font-mono-tabular text-xs inline-flex items-center gap-1" style="color: var(--accent-primary);">
+            <span>{item.stack.join(' · ')}</span>
+            <svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+              <path d="M7 17 17 7M8 7h9v9"></path>
+            </svg>
+          </span>
+        </a>
+      ))}
+    </div>
+  </div>
+</section>

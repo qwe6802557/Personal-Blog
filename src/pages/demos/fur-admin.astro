@@ -1,0 +1,12 @@
+---
+import BaseLayout from '@/layouts/BaseLayout/index.astro';
+import FurAdminSandbox from '@/components/FurAdminSandbox';
+---
+
+<BaseLayout
+  title="fur-admin 交互演示沙盒（2020 毕业设计）"
+  description="2020 年毕业设计 fur-admin 板式家具生产管理系统的纯前端只读 Mock 交互沙盒，支持老板/员工/商户三角色权限切换、ECharts 驾驶舱、生产审批流与二维码溯源。"
+  hideChrome={true}
+>
+  <FurAdminSandbox client:load />
+</BaseLayout>

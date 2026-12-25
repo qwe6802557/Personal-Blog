@@ -1,0 +1,41 @@
+---
+title: '跨端零知识加密实践：让 Web、Electron 与 React Native 共用同一把保险箱钥匙'
+description: '拆解如何在浏览器 Web Crypto 与 React Native Hermes 引擎之间抽象一致的 PBKDF2 + AES-GCM-256 加密协议，实现三端密文无缝互通。'
+pubDate: 2026-11-18
+category: '安全与跨端'
+tags: ['AES-GCM', '零知识加密', 'React Native', 'Web Crypto']
+readingMinutes: 7
+featured: true
+relatedProject: '03-cloud-notes-software'
+---
+
+## 零知识保险箱的设计边界
+
+对于个人笔记中的私密记录，仅仅依赖 HTTPS 传输加密和数据库权限隔离是不够的。所谓**零知识（Zero-Knowledge）**，意味着服务端永远看不到明文，也永远不保存主密码；哪怕数据库文件被完整导出，攻击者拿到的也只是带有独立随机盐值与初始化向量（IV）的密文载荷。
+
+在 `Cloud-Notes-Software` 中，加密协议采用行业验证的标准组合：
+
+- 密钥派生：`PBKDF2-HMAC-SHA256`（高迭代次数 + 每条记录独立随机 Salt）
+- 对称认证加密：`AES-GCM-256`（12 字节随机 IV + 128 位认证标签，同时保证机密性与防篡改）
+
+## 三端运行时的核心差异
+
+Web 端与 Electron 渲染进程原生提供 `crypto.subtle`（Web Crypto API），执行效率高且直接调用底层原生实现；但在 React Native（Android Hermes 引擎）中，`crypto.subtle` 并不完整，直接混用第三方库又容易因为编码格式（UTF-8 字节序、Base64 填充或 GCM Tag 拼接位置）不一致导致“Web 加密、手机解不开”。
+
+```ts
+export interface VaultEnvelope {
+  version: 1;
+  algorithm: 'AES-GCM-256';
+  kdf: 'PBKDF2-SHA256';
+  iterations: number;
+  salt: string;
+  iv: string;
+  ciphertext: string;
+}
+```
+
+## 保证 100% 互通的三个细节
+
+- **密文与认证标签统一封包**：显式约定 `ciphertext` 字段始终采用 `cipherBytes || authTag(16B)` 的标准拼接顺序，避免 Web Crypto 与原生加密库默认拆开存放带来的兼容性陷阱。
+- **跨端 Golden Vector 回归测试**：把同一组明文、口令、固定 Salt 与 IV 产出的标准信封写入单测，分别验证 Web 端与移动端编解码字节完全一致。
+- **内存密钥按需驻留与超时锁定**：派生后的对称密钥仅存在于内存会话中，不落盘 `localStorage` 或明文持久化存储，切后台或超过空闲阈值自动清空。
