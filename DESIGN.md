@@ -1,4 +1,4 @@
-# Design System: Luoyang Studio — Personal Blog & Engineering Portfolio (`blog.yanggenbwebsite.site`)
+# Design System: LuoYang Studio — Personal Blog & Engineering Portfolio (`blog.yanggenbwebsite.site`)
 
 ## 1. Visual Theme & Atmosphere
 A restrained, architectural-editorial developer studio and engineering journal. The atmosphere blends warm daylight paper clarity with quiet mechanical precision — opulent in craft, physics, and optical depth, yet completely free of gaudy cyber-neon noise.

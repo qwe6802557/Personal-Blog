@@ -1,4 +1,4 @@
-# Personal-Blog · 杨根个人全栈博客与作品集
+# Personal-Blog · 罗洋 (LuoYang) 个人全栈博客与作品集
 
 > 线上地址：[https://blog.yanggenbwebsite.site](https://blog.yanggenbwebsite.site)
 
